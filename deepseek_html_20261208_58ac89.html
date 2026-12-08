@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Крупской Марии | ИП БГПУ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f2ec;
+            color: #4a3f38;
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fffcf8;
+            border-radius: 28px;
+            box-shadow: 0 18px 40px rgba(120, 100, 80, 0.08);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #e8d5c4, #d9bfa8);
+            color: #4a3f38;
+            padding: 2.5rem 2rem 2rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        .authors {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.45);
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            color: #5a4a3e;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f2ebe3;
+            border-bottom: 1px solid #e5d9cc;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #8a7564;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover { background: #ebe0d4; }
+
+        .tab-btn.active {
+            background: #fffcf8;
+            color: #6b4f3a;
+            border-bottom: 3px solid #c9a98c;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #6b4f3a;
+            margin: 0.5rem 0 1rem;
+            border-left: 5px solid #c9a98c;
+            padding-left: 16px;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #7d614b;
+            margin-top: 1.4rem;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        p { margin-bottom: 0.8rem; }
+
+        .profile-photo {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #d9bfa8;
+            margin: 0.5rem auto 1.2rem;
+            display: block;
+            box-shadow: 0 8px 20px rgba(120, 100, 80, 0.12);
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .info-card {
+            flex: 1;
+            min-width: 240px;
+            background: #f7f2ec;
+            padding: 1.4rem;
+            border-radius: 22px;
+            border: 1px solid #ece0d4;
+        }
+
+        .info-card strong {
+            color: #8a6a50;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .recommend-list { list-style: none; padding: 0; }
+
+        .recommend-list li {
+            background: #f7f2ec;
+            margin: 10px 0;
+            padding: 13px 18px;
+            border-radius: 18px;
+            border-left: 6px solid #c9a98c;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.3rem;
+            margin: 1.4rem 0;
+        }
+
+        .photo-card {
+            background: #fffcf8;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #ece0d4;
+            box-shadow: 0 4px 12px rgba(120, 100, 80, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .photo-card:hover { transform: translateY(-3px); }
+
+        .photo-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background: #f2ebe3;
+        }
+
+        .photo-card .caption {
+            padding: 0.9rem 1rem;
+            font-size: 0.9rem;
+            color: #6b5a4c;
+        }
+
+        footer {
+            background: #f2ebe3;
+            text-align: center;
+            padding: 1.4rem;
+            font-size: 0.8rem;
+            color: #8a7564;
+            border-top: 1px solid #e5d9cc;
+        }
+
+        a { color: #8a6a50; }
+
+        @media (max-width: 760px) {
+            .tab-btn { font-size: 0.75rem; padding: 0.7rem 0.4rem; }
+            .tab-content { padding: 1.2rem; }
+            header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Портфолио студентки ИП БГПУ</h1>
+        <p>Учебно-профессиональная деятельность и материалы практики</p>
+        <div class="authors">Крупская Мария | 4 курс, 320323 группа | Институт психологии БГПУ им. М. Танка</div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="about">О себе</button>
+        <button class="tab-btn" data-tab="profession">О профессии</button>
+        <button class="tab-btn" data-tab="practice">Практика</button>
+        <button class="tab-btn" data-tab="materials">Материалы</button>
+        <button class="tab-btn" data-tab="contacts">Контакты</button>
+    </div>
+
+    <!-- О СЕБЕ -->
+    <div id="about" class="tab-content active">
+        <h2>О себе</h2>
+        <img src="photo1.jpg" alt="Крупская Мария" class="profile-photo">
+        <p>Здравствуйте! Меня зовут <strong>Крупская Мария</strong>. Я являюсь студенткой 4 курса (320323 группа) Института психологии Белорусского государственного педагогического университета имени Максима Танка.</p>
+        <p>За время обучения я зарекомендовала себя как целеустремленный, ответственный и инициативный студент. Моя профессиональная траектория направлена на глубокое изучение психологических аспектов образовательного процесса и создание комфортной, развивающей среды для всех его участников.</p>
+
+        <h3>Личные качества</h3>
+        <ul class="recommend-list">
+            <li><strong>Эмпатия и коммуникабельность</strong> — умение устанавливать доверительный контакт с учащимися, педагогами и родителями.</li>
+            <li><strong>Аналитическое мышление и наблюдательность</strong> — позволяют глубже понимать поведение и эмоциональное состояние окружающих.</li>
+            <li><strong>Стрессоустойчивость и инициативность</strong> — помогают эффективно справляться с профессиональными задачами и предлагать новые идеи.</li>
+            <li><strong>Стремление к саморазвитию</strong> — постоянное повышение уровня профессиональной компетенции.</li>
+        </ul>
+    </div>
+
+    <!-- О ПРОФЕССИИ -->
+    <div id="profession" class="tab-content">
+        <h2>О профессии</h2>
+        <p>В своей будущей профессиональной деятельности я вижу себя квалифицированным специалистом, способным оказывать комплексную психологическую поддержку участникам образовательного процесса.</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <strong>Моя цель</strong>
+                Эффективно помогать учащимся справляться с эмоциональными и психологическими трудностями, способствовать их личностному росту и успешной социализации. Активно участвовать в просветительской деятельности, направленной на повышение психологической грамотности и формирование здорового психологического климата в коллективе.
+            </div>
+            <div class="info-card">
+                <strong>Направления работы</strong>
+                <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                    <li>Психологическое просвещение педагогов и родителей.</li>
+                    <li>Проведение групповых и индивидуальных диагностик.</li>
+                    <li>Разработка и реализация профилактических и развивающих программ.</li>
+                    <li>Профориентационная работа с учащимися старших классов.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div id="practice" class="tab-content">
+        <h2>Учебно-профессиональная деятельность</h2>
+        <p>Я проходила практику в <strong>ГУО «Средняя школа № 199 г. Минска имени Пимена Панченко»</strong>. Данный опыт позволил мне погрузиться в реальный учебно-воспитательный процесс и применить полученные теоретические знания на практике.</p>
+
+        <h3>Основные направления деятельности</h3>
+        <ul class="recommend-list">
+            <li><strong>Просветительская работа:</strong> проведение тематических акций и мероприятий, направленных на повышение осведомленности учащихся о важных социальных и психологических аспектах. В частности, мною была организована и проведена акция, приуроченная ко Дню слепых, что способствовало формированию у школьников толерантного отношения и понимания важности инклюзивного общества.</li>
+            <li><strong>Профориентационная работа:</strong> организация и проведение профориентационных мероприятий для учащихся старших классов, направленных на помощь в осознанном выборе будущей профессии и построении образовательной траектории.</li>
+            <li><strong>Содействие психологу базы практики:</strong> оказывала помощь педагогу-психологу учреждения образования в проведении диагностических обследований учащихся, обработке результатов, подготовке и организации воспитательных и развивающих мероприятий.</li>
+            <li><strong>Воспитательная работа:</strong> участие в организации и проведении мероприятий, способствующих сплочению коллектива и развитию личностных качеств учащихся.</li>
+        </ul>
+
+        <h3>Достижения и приобретенные навыки</h3>
+        <p>В ходе практики я успешно освоила навыки организации и проведения групповых форм работы, научилась адаптировать психологические методики с учетом возрастных и индивидуальных особенностей школьников. Мне удалось установить доверительный контакт с учащимися и создать благоприятную атмосферу для взаимодействия. Практика дала мне четкое понимание структуры работы школьного психолога и укрепила мое желание развиваться в данном направлении.</p>
+    </div>
+
+    <!-- МАТЕРИАЛЫ (ФОТО) -->
+    <div id="materials" class="tab-content">
+        <h2>Материалы практики</h2>
+        <p>Здесь представлены материалы, иллюстрирующие мою деятельность в период прохождения практики в ГУО «Средняя школа № 199 г. Минска имени Пимена Панченко».</p>
+
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="photo2.jpg" alt="Акция ко Дню слепых">
+                <div class="caption">Проведение акции, приуроченной ко Дню слепых: формирование толерантного отношения к людям с ограниченными возможностями здоровья.</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo3.jpg" alt="Интерактивная площадка">
+                <div class="caption">Организация интерактивной площадки для учащихся в рамках профориентационной работы.</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo4.jpg" alt="Профориентационное мероприятие">
+                <div class="caption">Проведение профориентационного мероприятия с учащимися старших классов.</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo5.jpg" alt="Игровые методы в работе">
+                <div class="caption">Использование игровых и интерактивных методов в работе с учащимися: развитие коммуникативных навыков и командного взаимодействия.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div id="contacts" class="tab-content">
+        <h2>Контакты</h2>
+        <p>Для связи и сотрудничества вы можете использовать следующие контакты:</p>
+        <ul class="recommend-list">
+            <li><strong>Email:</strong> <a href="mailto:miriam.krupskaya@gmail.com">miriam.krupskaya@gmail.com</a></li>
+        </ul>
+        <p style="margin-top:1.2rem;">Спасибо за внимание к моему портфолио!</p>
+    </div>
+
+    <footer>
+        Учреждение образования «Белорусский государственный педагогический университет имени Максима Танка»<br>
+        Институт психологии | Минск, 2026
+    </footer>
+</div>
+
+<script>
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            contents.forEach(content => content.classList.remove('active'));
+            btns.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
